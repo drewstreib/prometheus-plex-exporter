@@ -46,6 +46,8 @@ code that has not changed. `go.mod`'s `go` directive is both the build floor and
 installs (`go-version-file`). ⚠ **Bump it and the Dockerfile builder together, by hand** — Dependabot
 cannot move the `go` directive (dependabot-core#9527), so a red weekly `vuln` run IS the trigger.
 
+⚠ **`gorilla/websocket` is pinned to UNTAGGED commit `d67f41855da4`** (`v1.5.4-0.20240701034025-…`, 2026-11-30): v1.5.3 reintroduced GO-2026-6278 (math/rand mask key), and no tag after v1.5.3 exists, so the fix is a pseudo-version. Move to the first real tag above v1.5.3 when one ships. The pin pulls in `golang.org/x/net` (proxy support), which is why it's now a dependency — keep it current, or source-mode `vuln` reports advisories in it that the code doesn't call.
+
 ## Our fixes beyond upstream
 
 - **Multi-arch** `linux/amd64` + `linux/arm64` (the reason the fork exists).
