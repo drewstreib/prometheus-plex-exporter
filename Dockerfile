@@ -31,7 +31,7 @@ ARG TARGETOS TARGETARCH
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} \
       go build -mod=mod -o /out/prometheus-plex-exporter ./cmd/prometheus-plex-exporter
 
-FROM alpine:3.24
+FROM alpine:3.25
 RUN apk --no-cache add ca-certificates tzdata \
  && adduser -D -H -u 65532 -s /sbin/nologin nonroot
 COPY --from=build /out/prometheus-plex-exporter /prometheus-plex-exporter
